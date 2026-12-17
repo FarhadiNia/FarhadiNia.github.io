@@ -28,7 +28,7 @@ html[data-theme="dark"] {
 .about {
   .post-header {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(178px, 24vw, 272px);
+    grid-template-columns: minmax(0, 1fr) clamp(195px, 25vw, 310px);
     column-gap: 1.45rem;
     align-items: start;
     margin-bottom: 1.9rem;
@@ -136,13 +136,11 @@ html[data-theme="dark"] {
   }
 }
 
-.harmonic-motif {
+.harmonic-motif, .spiral-motif {
   --motif-blue: #326998;
   --motif-red: #ac4569;
   --motif-structure: #778498;
   --motif-glass: #faf6f0;
-  grid-column: 2;
-  grid-row: 1 / span 2;
   align-self: center;
   width: 100%;
   padding: 0;
@@ -156,18 +154,29 @@ html[data-theme="dark"] {
     outline-offset: 3px;
   }
 
+}
+
+.harmonic-motif {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   canvas {
     display: block;
     width: 100%;
-    aspect-ratio: 272 / 76;
+    aspect-ratio: 314 / 76;
   }
 }
 
-html[data-theme="dark"] .harmonic-motif {
+html[data-theme="dark"] .harmonic-motif, html[data-theme="dark"] .spiral-motif {
   --motif-blue: #8db9e4;
   --motif-red: #e48eae;
   --motif-structure: #9aa8bb;
   --motif-glass: #2a252c;
+}
+
+.spiral-motif {
+  width: clamp(216px, 23vw, 274px);
+  flex-shrink: 0;
+  svg { display: block; width: 100%; }
 }
 
 @media (max-width: 720px) {
@@ -180,7 +189,7 @@ html[data-theme="dark"] .harmonic-motif {
   .harmonic-motif {
     grid-column: 1;
     grid-row: auto;
-    width: clamp(156px, 47vw, 215px);
+    width: clamp(225px, 66vw, 275px);
     margin-inline-start: auto;
   }
 }
@@ -217,7 +226,17 @@ footer.sticky-bottom {
   font-weight: 400;
 
   .profiles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
     margin-bottom: 1rem;
+
+    @media (max-width: 860px) {
+      flex-direction: column;
+      align-items: start;
+      .spiral-motif { align-self: flex-end; }
+    }
 
     h2 { font: 700 1.6rem/1.25 var(--reading-font); }
     p { margin: .75rem 0 0; color: var(--muted-ink); }

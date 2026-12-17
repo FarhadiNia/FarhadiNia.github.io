@@ -1,0 +1,31 @@
+<button type="button" class="spiral-motif" title="Light the spiral resonator" aria-label="Show a circulating soliton in a fiber-coupled spiral resonator" aria-describedby="spiral-caption">
+  <svg viewBox="0 0 320 108" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <defs>
+      <path id="spiral-fibers" d="M5 57 C36 57 33 87 73 87 H80 M240 87 H247 C287 87 284 57 315 57"/>
+      <path id="spiral-loop" pathLength="1000" d="M160 83 H193 a34 34 0 0 0 0 -68 H131 a27.5 27.5 0 0 0 0 55 H193 a21 21 0 0 0 0 -42 H131 a14.5 14.5 0 0 0 0 29 H180 a3.25 3.25 0 0 0 0 -6.5 H131 a8 8 0 0 1 0 -16 H193 a14.5 14.5 0 0 1 0 29 H131 a21 21 0 0 1 0 -42 H193 a27.5 27.5 0 0 1 0 55 H132 a3.25 3.25 0 0 0 0 6.5 Z"/>
+      <path id="spiral-output" pathLength="1000" d="M160 87 H247 C287 87 284 57 315 57"/>
+    </defs>
+    <g stroke="var(--motif-structure)" stroke-width="1">
+      <path fill="var(--motif-glass)" d="M80 5 H240 V97 L236 101 H84 L80 97 Z"/>
+      <path d="M80 97 H240" opacity=".55"/>
+      <use href="#spiral-fibers" stroke-width="6" opacity=".55"/>
+      <use href="#spiral-fibers" stroke="var(--motif-glass)" stroke-width="4"/>
+      <path d="M70 83 H79 V91 H70 Z M241 83 H250 V91 H241 Z" fill="var(--motif-glass)"/>
+    </g>
+    <use href="#spiral-loop" stroke="var(--motif-blue)" stroke-width="1.6" opacity=".86"/>
+    <path d="M80 87 H240" stroke="var(--motif-blue)" stroke-width="1.6"/>
+    <use href="#spiral-fibers" stroke="var(--motif-red)" stroke-width="1.4" opacity=".7"/>
+    <g stroke="var(--motif-red)" opacity=".8">
+      <path d="M7 43 H35 M31 40 L35 43 31 46"/>
+      <path d="M273 43 H279 C282 43 281 32 283 32 S284 43 287 43 H291 C294 43 293 32 295 32 S296 43 299 43 H303 C306 43 305 32 307 32 S308 43 312 43 H315"/>
+    </g>
+    <g stroke="var(--motif-red)">
+      <path class="pump" opacity="0" stroke-width="2" pathLength="1000" stroke-dasharray="1000" d="M5 57 C36 57 33 87 73 87 H247 C287 87 284 57 315 57"/>
+      <use class="orbit" href="#spiral-loop" opacity="0" stroke-width="6" stroke-dasharray="16 984"/>
+      <use class="orbit" href="#spiral-loop" opacity="0" stroke-width="3.7" stroke-dasharray="6 994"/>
+      <use class="out" href="#spiral-output" opacity="0" stroke-width="3.5" stroke-dasharray="35 965"/>
+    </g>
+  </svg>
+</button>
+<span class="sr-only" id="spiral-caption">A continuous pump enters the chip from the left fiber. In the soliton regime, a pulse circulates in the closed spiral and couples into the output waveguide once per round trip. Timing and intensity are schematic.</span>
+<script defer src="{{ '/assets/js/spiral.js' | relative_url | bust_file_cache }}"></script>
