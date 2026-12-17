@@ -1,42 +1,58 @@
 (() => {
-  const button = document.querySelector('.spiral-motif');
-  if (!button || !button.animate) return;
-  const period = 1800;
-  const coupling = 380;
-  const laps = 2;
+  const chip = document.querySelector('.spiral-motif');
+  if (!chip || !chip.animate) return;
+
+  // Match travel times to the drawn lengths. SVG dash offsets use pathLength=1000.
+  const find = selector => chip.querySelector(selector);
+  const spiralLength = find('#winding').getTotalLength();
+  const ringLength = find('#auxiliary').getTotalLength();
+  const outputLength = find('.out').getTotalLength();
+  const inputLength = find('.pump').getTotalLength() - outputLength;
+  const speed = .37;
+  const period = spiralLength / speed;
+  const entry = inputLength / speed;
+  const exit = outputLength / speed;
+  // The coupling gap sits a quarter turn along the outer arc of radius 40.
+  const toRing = (Math.PI * 40 / 2) / speed;
 
   function stop() {
-    button.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+    chip.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
   }
 
   function launch() {
     stop();
-    const duration = coupling + laps * period + 480;
-    button.querySelector('.pump').animate([
-      { strokeDashoffset: 1000, opacity: .8 },
-      { strokeDashoffset: 0, opacity: .8, offset: 2 * coupling / duration },
-      { strokeDashoffset: 0, opacity: .8, offset: .93 },
+    const total = entry + 2 * period + exit + 160;
+    find('.pump').animate([
+      { strokeDashoffset: 1000, opacity: .88 },
+      { strokeDashoffset: 0, opacity: .88, offset: (entry + exit) / total },
+      { strokeDashoffset: 0, opacity: .88, offset: .94 },
       { strokeDashoffset: 0, opacity: 0 }
-    ], duration);
-    button.querySelectorAll('.orbit').forEach((trace, index) => {
-      const opacity = index ? 1 : .24;
-      const start = index ? 3 : 8;
+    ], total);
+    chip.querySelectorAll('.orbit').forEach((trace, index) => {
+      const start = index ? 4 : 9;
+      const opacity = index ? 1 : .22;
       trace.animate([
         { strokeDashoffset: start, opacity },
         { strokeDashoffset: start - 1000, opacity }
-      ], { delay: coupling, duration: period, iterations: laps });
+      ], { delay: entry, duration: period, iterations: 2 });
     });
-    for (let lap = 1; lap <= laps; lap++) {
-      button.querySelector('.out').animate([
-        { strokeDashoffset: 35, opacity: 1 },
+    for (let lap = 0; lap < 2; lap++) {
+      const start = entry + lap * period;
+      find('.side').animate([
+        { strokeDashoffset: 30, opacity: .88 },
+        { strokeDashoffset: -970, opacity: .54 },
+        { strokeDashoffset: -1970, opacity: 0 }
+      ], { delay: start + toRing, duration: 2 * ringLength / speed });
+      find('.out').animate([
+        { strokeDashoffset: 45, opacity: 1 },
         { strokeDashoffset: -1000, opacity: 1 }
-      ], { delay: coupling + lap * period, duration: coupling });
+      ], { delay: start + period, duration: exit });
     }
   }
 
-  button.addEventListener('click', launch);
+  chip.addEventListener('click', launch);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) stop();
-  }).observe(button);
+  }).observe(chip);
 })();

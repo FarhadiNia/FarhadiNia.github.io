@@ -1,31 +1,37 @@
-<button type="button" class="spiral-motif" title="Light the spiral resonator" aria-label="Show a circulating soliton in a fiber-coupled spiral resonator" aria-describedby="spiral-caption">
-  <svg viewBox="0 0 320 108" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<button type="button" class="spiral-motif" title="Send light through the coupled resonators" aria-label="Send light through the coupled resonators" aria-describedby="spiral-caption">
+  <svg viewBox="0 0 358 118" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <defs>
-      <path id="spiral-fibers" d="M5 57 C36 57 33 87 73 87 H80 M240 87 H247 C287 87 284 57 315 57"/>
-      <path id="spiral-loop" pathLength="1000" d="M160 83 H193 a34 34 0 0 0 0 -68 H131 a27.5 27.5 0 0 0 0 55 H193 a21 21 0 0 0 0 -42 H131 a14.5 14.5 0 0 0 0 29 H180 a3.25 3.25 0 0 0 0 -6.5 H131 a8 8 0 0 1 0 -16 H193 a14.5 14.5 0 0 1 0 29 H131 a21 21 0 0 1 0 -42 H193 a27.5 27.5 0 0 1 0 55 H132 a3.25 3.25 0 0 0 0 6.5 Z"/>
-      <path id="spiral-output" pathLength="1000" d="M160 87 H247 C287 87 284 57 315 57"/>
+      <path id="fiber" d="M4 98 H11 C26 98 33 78 33 63 C33 38 17 38 17 63 C17 78 24 98 32 98 C47 98 54 78 54 63 C54 38 38 38 38 63 C38 78 45 98 53 98 C68 98 75 78 75 63 C75 38 59 38 59 63 C59 78 66 98 74 98 H100 M264 98 H275 C317 98 307 60 353 60"/>
+      <path id="winding" pathLength="1000" d="M160 94 a40 40 0 0 0 0 -80 a33.5 33.5 0 0 0 0 67
+     a27 27 0 0 0 0 -54 a20.5 20.5 0 0 0 0 41 a14 14 0 0 0 0 -28
+     H155 a3.25 3.25 0 0 0 0 6.5 H160 a7.5 7.5 0 0 1 0 15
+     a14 14 0 0 1 0 -28 a20.5 20.5 0 0 1 0 41 a27 27 0 0 1 0 -54
+     a33.5 33.5 0 0 1 0 67 H150 a3.25 3.25 0 0 0 0 6.5 Z"/>
+      <path id="auxiliary" pathLength="1000" d="M204 54 a22 22 0 1 1 44 0 a22 22 0 1 1 -44 0 Z"/>
     </defs>
-    <g stroke="var(--motif-structure)" stroke-width="1">
-      <path fill="var(--motif-glass)" d="M80 5 H240 V97 L236 101 H84 L80 97 Z"/>
-      <path d="M80 97 H240" opacity=".55"/>
-      <use href="#spiral-fibers" stroke-width="6" opacity=".55"/>
-      <use href="#spiral-fibers" stroke="var(--motif-glass)" stroke-width="4"/>
-      <path d="M70 83 H79 V91 H70 Z M241 83 H250 V91 H241 Z" fill="var(--motif-glass)"/>
+    <g stroke="var(--motif-structure)" fill="var(--motif-glass)">
+      <path d="M100 5 H264 V107 L260 111 H104 L100 107 Z"/>
+      <path d="M100 107 H264" opacity=".55"/>
+      <use href="#fiber" fill="none" stroke-width="5.6" opacity=".56"/>
+      <use href="#fiber" fill="none" stroke="var(--motif-glass)" stroke-width="3.6"/>
+      <path d="M90 94 H99 V102 H90 Z M265 94 H274 V102 H265 Z"/>
     </g>
-    <use href="#spiral-loop" stroke="var(--motif-blue)" stroke-width="1.6" opacity=".86"/>
-    <path d="M80 87 H240" stroke="var(--motif-blue)" stroke-width="1.6"/>
-    <use href="#spiral-fibers" stroke="var(--motif-red)" stroke-width="1.4" opacity=".7"/>
-    <g stroke="var(--motif-red)" opacity=".8">
-      <path d="M7 43 H35 M31 40 L35 43 31 46"/>
-      <path d="M273 43 H279 C282 43 281 32 283 32 S284 43 287 43 H291 C294 43 293 32 295 32 S296 43 299 43 H303 C306 43 305 32 307 32 S308 43 312 43 H315"/>
+    <g stroke="var(--motif-blue)" stroke-width="1.8" opacity=".9">
+      <use href="#winding"/>
+      <use href="#auxiliary"/>
+      <path d="M100 98 H264"/>
     </g>
     <g stroke="var(--motif-red)">
-      <path class="pump" opacity="0" stroke-width="2" pathLength="1000" stroke-dasharray="1000" d="M5 57 C36 57 33 87 73 87 H247 C287 87 284 57 315 57"/>
-      <use class="orbit" href="#spiral-loop" opacity="0" stroke-width="6" stroke-dasharray="16 984"/>
-      <use class="orbit" href="#spiral-loop" opacity="0" stroke-width="3.7" stroke-dasharray="6 994"/>
-      <use class="out" href="#spiral-output" opacity="0" stroke-width="3.5" stroke-dasharray="35 965"/>
+      <use href="#fiber" stroke-width="1.35" opacity=".8"/>
+      <path opacity=".85" d="M23 30 H67 m-5 -3 5 3 -5 3"/>
+      <path opacity=".85" d="M304 43 H309 C312 43 311 31 313 31 S314 43 317 43 H323 C326 43 325 31 327 31 S328 43 331 43 H337 C340 43 339 31 341 31 S342 43 345 43 H351"/>
+      <path class="pump" opacity="0" pathLength="1000" stroke-dasharray="1000" stroke-width="2.1" d="M4 98 H11 C26 98 33 78 33 63 C33 38 17 38 17 63 C17 78 24 98 32 98 C47 98 54 78 54 63 C54 38 38 38 38 63 C38 78 45 98 53 98 C68 98 75 78 75 63 C75 38 59 38 59 63 C59 78 66 98 74 98 H100 H264 H275 C317 98 307 60 353 60"/>
+      <use class="orbit" href="#winding" opacity="0" stroke-width="6" stroke-dasharray="18 982"/>
+      <use class="orbit" href="#winding" opacity="0" stroke-width="3.7" stroke-dasharray="8 992"/>
+      <use class="side" href="#auxiliary" opacity="0" stroke-width="3" stroke-dasharray="60 940"/>
+      <path class="out" opacity="0" pathLength="1000" stroke-dasharray="45 955" stroke-width="3.8" d="M160 98 H264 H275 C317 98 307 60 353 60"/>
     </g>
   </svg>
 </button>
-<span class="sr-only" id="spiral-caption">A continuous pump enters the chip from the left fiber. In the soliton regime, a pulse circulates in the closed spiral and couples into the output waveguide once per round trip. Timing and intensity are schematic.</span>
+<span class="sr-only" id="spiral-caption">An input fiber with three turns feeds a straight waveguide. A closed spiral couples to that guide and to a smaller ring across separate gaps. Light leaves through the right fiber. The pulses and timing are schematic.</span>
 <script defer src="{{ '/assets/js/spiral.js' | relative_url | bust_file_cache }}"></script>
