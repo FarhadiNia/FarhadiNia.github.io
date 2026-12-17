@@ -27,10 +27,15 @@ html[data-theme="dark"] {
 
 .about {
   .post-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(178px, 24vw, 272px);
+    column-gap: 1.45rem;
+    align-items: start;
     margin-bottom: 1.9rem;
 
     &::after {
       content: "";
+      grid-column: 1 / -1;
       display: block;
       height: 5px;
       margin-top: 1.45rem;
@@ -39,11 +44,13 @@ html[data-theme="dark"] {
   }
 
   .post-title {
+    grid-column: 1;
     font: 400 clamp(2.25rem, 5.2vw, 3.65rem)/1.1 var(--reading-font);
     letter-spacing: -.042em;
   }
 
   .desc {
+    grid-column: 1;
     margin-top: .8rem;
     color: var(--muted-ink);
     font-size: 1.035rem;
@@ -126,6 +133,55 @@ html[data-theme="dark"] {
       clear: both;
       font-size: 1rem;
     }
+  }
+}
+
+.harmonic-motif {
+  --motif-blue: #326998;
+  --motif-red: #ac4569;
+  --motif-structure: #778498;
+  --motif-glass: #faf6f0;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 3px;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 272 / 76;
+  }
+}
+
+html[data-theme="dark"] .harmonic-motif {
+  --motif-blue: #8db9e4;
+  --motif-red: #e48eae;
+  --motif-structure: #9aa8bb;
+  --motif-glass: #2a252c;
+}
+
+@media (max-width: 720px) {
+  .about .post-header {
+    grid-template-columns: minmax(0, 1fr);
+
+    &::after { margin-top: .6rem; }
+  }
+
+  .harmonic-motif {
+    grid-column: 1;
+    grid-row: auto;
+    width: clamp(156px, 47vw, 215px);
+    margin-inline-start: auto;
   }
 }
 
