@@ -12,6 +12,15 @@
     </footer>
     {%- else -%}
     <footer class="sticky-bottom mt-5">
+      {% if page.social %}
+        <section class="container profiles" aria-labelledby="profiles-title">
+          <h2 id="profiles-title">Contact and profiles</h2>
+          <div class="profile-links">
+            {% include social.html labels=true %}
+          </div>
+          <p>{{ site.contact_note }}</p>
+        </section>
+      {% endif %}
       <div class="container">
         &copy; Copyright {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}. {{ site.footer_text }}
         {%- if site.impressum_path -%}

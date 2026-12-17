@@ -11,6 +11,7 @@
             {% include figure.html
             path=entry_path
             class="preview z-depth-1 rounded"
+            original=true
             zoomable=true
             alt=entry.preview -%}
           {%- endif -%}
@@ -111,7 +112,12 @@
         {% assign proceedings = "inproceedings,incollection" | split: ','%}
         {% assign thesis = "thesis,mastersthesis,phdthesis" | split: ','%}
         {% if entry.type == "article" -%}
-          {%- capture entrytype -%}<em>{{entry.journal}}</em>{%- endcapture -%}
+          {%- capture entrytype -%}
+            <em>{{ entry.journal }}</em>
+            {%- if entry.volume %} <strong>{{ entry.volume }}</strong>{% endif -%}
+            {%- if entry.number %}({{ entry.number }}){% endif -%}
+            {%- if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif -%}
+          {%- endcapture -%}
         {%- elsif proceedings contains entry.type -%}
           {%- capture entrytype -%}<em>In {{entry.booktitle}}</em> {%- endcapture -%}
         {%- elsif thesis contains entry.type -%}
@@ -136,11 +142,14 @@
 
           <!-- Links/Buttons -->
           <div class="links">
+          {%- if entry.doi %}
+            <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0">DOI</a>
+          {%- endif %}
           {%- if entry.abstract %}
             <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
           {%- endif %}
           {%- if entry.arxiv %}
-            <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+            <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">arXiv</a>
           {%- endif %}
           {%- if entry.bibtex_show %}
             <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>

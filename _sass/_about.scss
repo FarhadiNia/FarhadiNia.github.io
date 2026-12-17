@@ -1,0 +1,209 @@
+// Use the reader's installed Caslon when available.
+@font-face {
+  font-family: "Caslon Local";
+  src: local("Adobe Caslon Pro"), local("ACaslonPro-Regular");
+}
+
+@font-face {
+  font-family: "Caslon Local";
+  font-weight: 700;
+  src: local("Adobe Caslon Pro Bold"), local("ACaslonPro-Bold");
+}
+
+:root {
+  --reading-font: "Caslon Local", "Adobe Caslon Pro", "Libre Caslon Text", Baskerville, Georgia, serif;
+  --muted-ink: #585858;
+  --optics-ink: #275b88;
+  --quantum-ink: #984416;
+  --systems-ink: #795b00;
+}
+
+html[data-theme="dark"] {
+  --muted-ink: #c3c3c3;
+  --optics-ink: #91bce4;
+  --quantum-ink: #f3a978;
+  --systems-ink: #f5ca58;
+}
+
+.about {
+  .post-header {
+    margin-bottom: 1.9rem;
+
+    &::after {
+      content: "";
+      display: block;
+      height: 5px;
+      margin-top: 1.45rem;
+      background: linear-gradient(90deg, #ed7d31 0 9.7%, #5b9bd5 9.7% 80.4%, #ffc000 80.4% 90.3%, #a5a5a5 90.3%);
+    }
+  }
+
+  .post-title {
+    font: 400 clamp(2.25rem, 5.2vw, 3.65rem)/1.1 var(--reading-font);
+    letter-spacing: -.042em;
+  }
+
+  .desc {
+    margin-top: .8rem;
+    color: var(--muted-ink);
+    font-size: 1.035rem;
+    font-weight: 400;
+  }
+
+  .profile {
+    width: clamp(170px, 23vw, 242px);
+    margin: 0 0 1rem clamp(1.5rem, 5vw, 4.5rem);
+
+    figure { margin-bottom: 0; }
+
+    img {
+      border: 1px solid var(--global-divider-color);
+      background: white;
+    }
+
+    .address {
+      margin-top: .8rem;
+      padding-left: .75rem;
+      border-left: 2px solid var(--global-divider-color);
+
+      p {
+        display: block;
+        color: var(--muted-ink);
+        font: .79rem/1.65 Consolas, monospace;
+      }
+    }
+  }
+
+  .biography {
+    font: 400 1.0625rem/1.7 var(--reading-font);
+    overflow-wrap: break-word;
+    hyphens: auto;
+
+    p { text-align: justify; }
+
+    .interests-intro {
+      clear: both;
+      margin-bottom: .6rem;
+    }
+
+    .interests {
+      padding-left: 1.2rem;
+
+      li { padding-left: .25rem; }
+      li + li { margin-top: .4rem; }
+      li::marker { color: var(--muted-ink); }
+      li:nth-child(1) strong { color: var(--optics-ink); }
+      li:nth-child(2) strong { color: var(--quantum-ink); }
+      li:nth-child(3) strong { color: var(--systems-ink); }
+    }
+  }
+
+  article > h2 {
+    margin-top: 1.7rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--global-divider-color);
+    font: 700 clamp(1.8rem, 4vw, 2.25rem)/1.23 var(--reading-font);
+    letter-spacing: -.035em;
+  }
+
+  .news tr + tr { border-top: 1px solid var(--global-divider-color); }
+  .news td, .news th { padding-block: .56rem; }
+  .news th { width: 20%; white-space: nowrap; }
+
+  @media (max-width: 680px) {
+    .profile {
+      display: grid;
+      grid-template-columns: clamp(82px, 28vw, 145px) 1fr;
+      gap: .75rem;
+      align-items: center;
+      width: 100%;
+      margin: 0 0 1.25rem;
+
+      .address { margin: 0; }
+    }
+
+    .biography {
+      clear: both;
+      font-size: 1rem;
+    }
+  }
+}
+
+.publications {
+  margin-top: .65rem;
+
+  h2.bibliography {
+    color: var(--muted-ink);
+    font-size: 1.04rem;
+    margin: 0 0 .45rem;
+    padding: 0;
+    border: 0;
+  }
+
+  ol.bibliography li {
+    .title { font: 700 1.14rem/1.45 var(--reading-font); }
+    .periodical, .author { margin-block: .3rem; }
+    img.preview { background: white; }
+    div.abstract.hidden p { font: 400 1.0625rem/1.7 var(--reading-font); }
+
+    .links a.btn {
+      border: 1px solid var(--global-divider-color);
+      text-transform: none;
+      font-size: .82rem;
+      padding: .31rem .68rem;
+      border-radius: 3px;
+    }
+  }
+}
+
+footer.sticky-bottom {
+  padding-block: 1.5rem;
+  font-weight: 400;
+
+  .profiles {
+    margin-bottom: 1rem;
+
+    h2 { font: 700 1.6rem/1.25 var(--reading-font); }
+    p { margin: .75rem 0 0; color: var(--muted-ink); }
+
+    + .container {
+      padding-top: 1rem;
+      border-top: 1px solid var(--global-divider-color);
+      color: var(--muted-ink);
+    }
+  }
+
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: .38rem;
+      min-height: 42px;
+      padding: .35rem .7rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 3px;
+      font-size: .94rem;
+      font-weight: 600;
+
+      &:hover, &:focus { border-color: var(--global-theme-color); }
+    }
+
+    i { font-size: 1.15rem; }
+    .ai-orcid { color: #699221; }
+    .ai-google-scholar { color: #356bc6; }
+    .fa-github { color: var(--global-text-color); }
+    .fa-linkedin { color: #0a66c2; }
+    .fa-twitter { color: #147daf; }
+
+    [data-theme="dark"] & {
+      .ai-orcid { color: #a6ce39; }
+      .ai-google-scholar { color: #83b3ff; }
+      .fa-linkedin { color: #7cb7f7; }
+      .fa-twitter { color: #61bbf0; }
+    }
+  }
+}
