@@ -2,63 +2,70 @@
 layout: page
 permalink: /teaching/
 title: Teaching
-description: Courses I taught.
+description: Technical and vocational education in electronics and electrotechnics.
 nav: true
 nav_order: 4
+courses:
+  - grade: 10
+    title: Basic technical knowledge
+    major: Electronics
+    image: Course-1.jpg
+  - grade: 10
+    title: Basic technical knowledge
+    major: Electrotechnics
+    image: Course-2.jpg
+  - grade: 10
+    title: Introduction to electrical and electronic components
+    major: Electronics
+    image: Course-5.jpg
+  - grade: 10
+    title: Printed circuit board design and fabrication
+    major: Electronics
+    image: Course-6.jpg
+  - grade: 10
+    title: Physics
+    major: All majors
+    image: Course-8.jpg
+  - grade: 10
+    title: Workplace requirements
+    major: All majors
+    image: Course-9.jpg
+  - grade: 11
+    title: Assembly and disassembly of SMD components and documentation
+    major: Electronics
+    image: Course-7.jpg
+  - grade: 11
+    title: Design and installation of protective systems and smart buildings
+    major: Electrotechnics
+    image: Course-10.jpg
+  - grade: 12
+    title: Advanced technical knowledge
+    major: Electronics
+    image: Course-3.jpg
+  - grade: 12
+    title: Advanced technical knowledge
+    major: Electrotechnics
+    image: Course-4.jpg
 ---
 
-I teach technical courses in a vocational school for electronics and electrotechnics majors for each of three grades.
+I teach technical courses at a vocational school for students specializing in electronics and electrotechnics. My courses span grades 10 through 12, from foundational electrical and electronic concepts to specialized technical skills and practical applications.
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 20px;">
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img//Course-1.jpg" alt="Photo 1" style="width: 100%; height: auto;">
-    <figcaption>Basic technical knowledge - 10th grade, Electronics</figcaption>
-  </figure>
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img/Course-2.jpg" alt="Photo 2" style="width: 100%; height: auto;">
-    <figcaption>Basic technical knowledge - 10th grade, Electrotechnics</figcaption>
-  </figure>
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img/Course-5.jpg" alt="Photo 3" style="width: 100%; height: auto;">
-    <figcaption>Introduction to electrical and electronic components - 10th grade, Electronics</figcaption>
-  </figure>
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img/Course-6.jpg" alt="Photo 4" style="width: 100%; height: auto;">
-    <figcaption>Printed circuit board design and fabrication - 10th grade, Electronics</figcaption>
-  </figure>
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img/Course-7.jpg" alt="Photo 5" style="width: 100%; height: auto;">
-    <figcaption>Assembling and disassembling SMD components and documentation - 11th grade, Electronics</figcaption>
-  </figure>
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img/Course-10.jpg" alt="Photo 6" style="width: 100%; height: auto;">
-    <figcaption>Design and installation of protective facilities and smart buildings - 11th grade, Electrotechnics</figcaption>
-  </figure>
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img/Course-3.jpg" alt="Photo 7" style="width: 100%; height: auto;">
-    <figcaption>Advanced technical knowledge - 12th grade Electronics</figcaption>
-  </figure>
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img/Course-4.jpg" alt="Photo 8" style="width: 100%; height: auto;">
-    <figcaption>Advanced technical knowledge - 12th grade Electrotechnics</figcaption>
-  </figure>
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img/Course-8.jpg" alt="Photo 9" style="width: 100%; height: auto;">
-    <figcaption>Physics - 10th grade, All of Majors</figcaption>
-  </figure>
-
-  <figure style="width: 200px; text-align: center;">
-    <img src="/assets/img/Course-9.jpg" alt="Photo 10" style="width: 100%; height: auto;">
-    <figcaption>Workplace requirements - 10th grade, All of Majors</figcaption>
-  </figure>
-
+{% assign grades = page.courses | group_by: "grade" | sort: "name" %}
+<div class="teaching-courses">
+{% for grade in grades %}
+  <section class="teaching-grade">
+    <h2>Grade {{ grade.name }}</h2>
+    <div class="course-grid">
+    {% for course in grade.items %}
+      <figure class="course">
+        <img src="{{ '/assets/img/' | append: course.image | relative_url }}" alt="{{ course.title | escape }} — {{ course.major | escape }}" loading="lazy">
+        <figcaption>
+          <strong>{{ course.title }}</strong>
+          <span>{{ course.major }}</span>
+        </figcaption>
+      </figure>
+    {% endfor %}
+    </div>
+  </section>
+{% endfor %}
 </div>

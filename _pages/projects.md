@@ -1,64 +1,28 @@
 ---
 layout: page
 title: Projects
-permalink: /Nonlinear-Anisotropic-Material-Plugin/
-description: A growing collection of your cool projects.
+permalink: /projects/
+description: Research projects in optics and photonics.
 nav: true
 nav_order: 5
-display_categories: [work, fun]
-horizontal: false
 ---
 
-<p>
-Redirecting to the project...
-If you are not redirected automatically,
-<a href="https://farhadinia.github.io/Nonlinear-Anisotropic-Material-Plugin/">click here</a>.
-</p>
-
-<!-- pages/projects.md -->
-<div class="projects">
-{%- if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {%- for category in page.display_categories %}
-  <h2 class="category">{{ category }}</h2>
-  {%- assign categorized_projects = site.projects | where: "category", category -%}
-  {%- assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal -%}
-  <div class="container">
-    <div class="row row-cols-2">
-    {%- for project in sorted_projects -%}
-      {% include projects_horizontal.html %}
-    {%- endfor %}
+<div class="research-projects">
+  {% assign projects = site.projects | sort: "importance" %}
+  {% for project in projects %}
+  <section class="research-project">
+    {% if project.category %}<p class="project-category">{{ project.category }}</p>{% endif %}
+    <h2><a href="{{ project.project_url | default: project.url | relative_url }}">{{ project.title }}</a></h2>
+    <p class="project-description">{{ project.description }}</p>
+    <div class="project-actions">
+      <a href="{{ project.project_url | default: project.url | relative_url }}">View project <span aria-hidden="true">→</span></a>
+      {% if project.github %}
+      <a href="{{ project.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+      {% endif %}
+      {% if project.paper %}
+      <a href="{{ project.paper }}">Publication</a>
+      {% endif %}
     </div>
-  </div>
-  {%- else -%}
-  <div class="grid">
-    {%- for project in sorted_projects -%}
-      {% include projects.html %}
-    {%- endfor %}
-  </div>
-  {%- endif -%}
+  </section>
   {% endfor %}
-
-{%- else -%}
-<!-- Display projects without categories -->
-  {%- assign sorted_projects = site.projects | sort: "importance" -%}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal -%}
-  <div class="container">
-    <div class="row row-cols-2">
-    {%- for project in sorted_projects -%}
-      {% include projects_horizontal.html %}
-    {%- endfor %}
-    </div>
-  </div>
-  {%- else -%}
-  <div class="grid">
-    {%- for project in sorted_projects -%}
-      {% include projects.html %}
-    {%- endfor %}
-  </div>
-  {%- endif -%}
-{%- endif -%}
 </div>

@@ -273,13 +273,175 @@ footer.sticky-bottom {
     .ai-google-scholar { color: #356bc6; }
     .fa-github { color: var(--global-text-color); }
     .fa-linkedin { color: #0a66c2; }
-    .fa-twitter { color: #147daf; }
+    .social-x-icon { color: var(--global-text-color); flex-shrink: 0; }
 
     [data-theme="dark"] & {
       .ai-orcid { color: #a6ce39; }
       .ai-google-scholar { color: #83b3ff; }
       .fa-linkedin { color: #7cb7f7; }
-      .fa-twitter { color: #61bbf0; }
     }
+  }
+}
+
+.research-projects {
+  border-top: 1px solid var(--global-divider-color);
+  margin-top: 2rem;
+  font-family: var(--reading-font);
+}
+
+.research-project {
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  .project-category {
+    font: 400 .86rem/1.5 Roboto, Arial, sans-serif;
+    color: var(--optics-ink);
+    margin-bottom: .45rem;
+  }
+
+  h2 {
+    font-size: clamp(1.55rem, 3vw, 2rem);
+    line-height: 1.25;
+    margin-bottom: .6rem;
+  }
+
+  .project-description {
+    font-size: 1.075rem;
+    line-height: 1.65;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.3rem;
+    font: 400 .93rem/1.5 Roboto, Arial, sans-serif;
+    margin-top: .9rem;
+  }
+}
+
+/* Extend the homepage's typography and divider across the site's articles. */
+.post:not(.about) {
+  .post-header {
+    margin-bottom: 1.9rem;
+    &::after {
+      content: "";
+      display: block;
+      height: 5px;
+      margin-top: 1.45rem;
+      background: linear-gradient(90deg, #ed7d31 0 9.7%, #5b9bd5 9.7% 80.4%, #ffc000 80.4% 90.3%, #a5a5a5 90.3%);
+    }
+  }
+
+  .post-title {
+    font: 400 clamp(2.25rem, 5.2vw, 3.65rem)/1.1 var(--reading-font);
+    letter-spacing: -.042em;
+  }
+
+  .post-description {
+    color: var(--muted-ink);
+    font-size: 1.035rem;
+  }
+
+  article {
+    font: 400 1.0625rem/1.7 var(--reading-font);
+    overflow-wrap: break-word;
+  }
+
+  article > p { text-align: justify; }
+  article h2, article h3, article h4 { font-family: var(--reading-font); }
+}
+
+.teaching-courses {
+  .teaching-grade {
+    padding-top: 1.2rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .teaching-grade h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 860px;
+    gap: 1.5rem 1.3rem;
+  }
+
+  .course {
+    margin: 0;
+    max-width: 260px;
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--global-divider-color);
+    }
+    figcaption {
+      margin-top: .65rem;
+      text-align: left;
+      line-height: 1.35;
+      strong { display: block; font-size: 1rem; }
+      span {
+        display: block;
+        margin-top: .35rem;
+        color: var(--muted-ink);
+        font: .85rem/1.4 Roboto, Arial, sans-serif;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .teaching-courses .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem .85rem;
+  }
+}
+
+.cv .card {
+  border: 1px solid var(--global-divider-color);
+  box-shadow: none;
+  font-family: var(--reading-font);
+}
+.cv .card-title { font-family: var(--reading-font); }
+
+
+.cv-page {
+  > h4 { font-family: var(--reading-font); }
+  ul.timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1rem;
+    padding: 0;
+    margin: 0 0 2rem;
+    border: 0;
+    list-style: none;
+  }
+  ul.timeline li {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    &::before, &::after { display: none; }
+  }
+  .badge-toc {
+    display: inline-block;
+    font: 400 .9rem/1.4 Roboto, Arial, sans-serif;
+    color: var(--global-theme-color);
+    background: transparent;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 3px;
+    padding: .35rem .65rem;
+  }
+  .post-title a.float-right {
+    font: 400 .95rem/1.5 Roboto, Arial, sans-serif;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 3px;
+    padding: .45rem .7rem;
+    margin-top: .55rem;
   }
 }
