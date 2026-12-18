@@ -38,6 +38,10 @@ courses:
     title: Design and installation of protective systems and smart buildings
     major: Electrotechnics
     image: Course-10.jpg
+  - grade: 11
+    title: Thinking and Media Literacy
+    major: General studies
+    image: Course-11.jpg
   - grade: 12
     title: Advanced technical knowledge
     major: Electronics

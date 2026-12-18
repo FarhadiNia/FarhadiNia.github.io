@@ -76,7 +76,7 @@ html[data-theme="dark"] {
       p {
         display: block;
         color: var(--muted-ink);
-        font: .79rem/1.65 Consolas, monospace;
+        font: .9rem/1.65 var(--reading-font);
       }
     }
   }
@@ -294,7 +294,7 @@ footer.sticky-bottom {
   border-bottom: 1px solid var(--global-divider-color);
 
   .project-category {
-    font: 400 .86rem/1.5 Roboto, Arial, sans-serif;
+    font: 400 .86rem/1.5 var(--reading-font);
     color: var(--optics-ink);
     margin-bottom: .45rem;
   }
@@ -314,7 +314,7 @@ footer.sticky-bottom {
     display: flex;
     flex-wrap: wrap;
     gap: .75rem 1.3rem;
-    font: 400 .93rem/1.5 Roboto, Arial, sans-serif;
+    font: 400 .93rem/1.5 var(--reading-font);
     margin-top: .9rem;
   }
 }
@@ -390,7 +390,7 @@ footer.sticky-bottom {
         display: block;
         margin-top: .35rem;
         color: var(--muted-ink);
-        font: .85rem/1.4 Roboto, Arial, sans-serif;
+        font: .85rem/1.4 var(--reading-font);
       }
     }
   }
@@ -430,7 +430,7 @@ footer.sticky-bottom {
   }
   .badge-toc {
     display: inline-block;
-    font: 400 .9rem/1.4 Roboto, Arial, sans-serif;
+    font: 400 .9rem/1.4 var(--reading-font);
     color: var(--global-theme-color);
     background: transparent;
     border: 1px solid var(--global-divider-color);
@@ -438,10 +438,56 @@ footer.sticky-bottom {
     padding: .35rem .65rem;
   }
   .post-title a.float-right {
-    font: 400 .95rem/1.5 Roboto, Arial, sans-serif;
+    font: 400 .95rem/1.5 var(--reading-font);
     border: 1px solid var(--global-divider-color);
     border-radius: 3px;
     padding: .45rem .7rem;
     margin-top: .55rem;
   }
+}
+
+
+/* Use the homepage reading face throughout the shared site interface. */
+body {
+  font-family: var(--reading-font);
+  font-weight: 400;
+}
+
+#navbar,
+#navbar .navbar-brand,
+#navbar .nav-link,
+#navbar .dropdown-item,
+footer,
+footer .container,
+.post,
+.post-title,
+.post-description,
+.post-meta,
+.pagination,
+.btn,
+button,
+input,
+select,
+textarea,
+label {
+  font-family: var(--reading-font);
+}
+
+#navbar .navbar-brand {
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+
+#navbar .nav-link {
+  font-size: 1.06rem;
+}
+
+footer.sticky-bottom, footer.fixed-bottom {
+  font-size: .96rem;
+  line-height: 1.45;
+}
+
+code, pre, kbd, samp {
+  font-family: Consolas, "Liberation Mono", monospace;
 }
