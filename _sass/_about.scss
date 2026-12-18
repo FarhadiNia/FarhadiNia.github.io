@@ -191,7 +191,7 @@ html[data-theme="dark"] .harmonic-motif, html[data-theme="dark"] .spiral-motif {
     grid-column: 1;
     grid-row: auto;
     width: clamp(225px, 66vw, 275px);
-    margin-inline-start: auto;
+    margin-inline: auto;
   }
 }
 
@@ -236,7 +236,7 @@ footer.sticky-bottom {
     @media (max-width: 860px) {
       flex-direction: column;
       align-items: start;
-      .spiral-motif { align-self: flex-end; }
+      .spiral-motif { align-self: center; }
     }
 
     h2 { font: 700 1.6rem/1.25 var(--reading-font); }
