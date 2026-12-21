@@ -35,5 +35,3 @@ I hold a Bachelor of Science (B.Sc.) degree with 142 credits in Electrical Engin
 {: .interests }
 
 Feel free to reach out to me at farhadinia0 (at) gmail (dot) com. I’m happy to chat :D
-
-**Check out the other news here:**
