@@ -1,8 +1,8 @@
 ---
 layout: post
-date: 2023-09-16 15:59:00-0400
+date: 2026-10-01 12:00:00+0330
 inline: true
 related_posts: false
 ---
 
-Added a new template to my Portfolio :D
+Our paper [Modeling coherent nonlinear microscopy of axially layered anisotropic materials using FDTD](https://doi.org/10.1364/OE.603121) was published in *Optics Express*.
