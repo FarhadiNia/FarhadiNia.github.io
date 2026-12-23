@@ -1,6 +1,7 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
 let toggleTheme = (theme) => {
+  transTheme();
   if (theme == "dark") {
     setTheme("light");
   } else {
@@ -9,7 +10,6 @@ let toggleTheme = (theme) => {
 };
 
 let setTheme = (theme) => {
-  transTheme();
   setHighlight(theme);
   setGiscusTheme(theme);
 
@@ -80,11 +80,14 @@ let setGiscusTheme = (theme) => {
   });
 };
 
+let themeTransitionTimeout;
 let transTheme = () => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.documentElement.classList.add("transition");
-  window.setTimeout(() => {
+  window.clearTimeout(themeTransitionTimeout);
+  themeTransitionTimeout = window.setTimeout(() => {
     document.documentElement.classList.remove("transition");
-  }, 500);
+  }, 240);
 };
 
 let initTheme = (theme) => {

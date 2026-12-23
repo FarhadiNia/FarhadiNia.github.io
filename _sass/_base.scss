@@ -749,13 +749,12 @@ code {
 }
 
 
-// Transitioning Themes
+// Only colors transition when the reader explicitly changes theme.
 html.transition,
 html.transition *,
 html.transition *:before,
 html.transition *:after {
-  transition: all 750ms !important;
-  transition-delay: 0 !important;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease !important;
 }
 
 // Extra Markdown style (post Customization)
