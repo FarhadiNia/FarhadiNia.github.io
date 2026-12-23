@@ -17,9 +17,6 @@
         <section class="container profiles" aria-labelledby="profiles-title">
           <div>
             <h2 id="profiles-title">Contact and profiles</h2>
-            <div class="profile-links">
-              {% include social.html labels=true %}
-            </div>
             <p>{{ site.contact_note }}</p>
           </div>
           {% if page.layout == 'about' %}{% include spiral.html %}{% endif %}
@@ -35,5 +32,10 @@
         {%- endif %}</div>
         <a class="palette-credit" href="https://github.com/alijsh/persian-colors" title="Persian Colors palette">Persian Colors</a>
       </div>
+      {% if page.social %}
+        <nav class="profile-links" aria-label="Contact and profiles">
+          {% include social.html %}
+        </nav>
+      {% endif %}
     </footer>
     {%- endif %}

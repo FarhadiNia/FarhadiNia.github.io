@@ -1,0 +1,110 @@
+<div class="iranian-motifs" role="group" aria-label="Iranian symbols">
+  <details name="iranian-motif">
+    <summary aria-label="Persepolis rosette">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <defs>
+          <g id="rosette-petal">
+            <path d="M0 -5.3 C-1.6 -7.3 -2.72 -11.2 -2.62 -13.1 C-2.52 -17.45 2.52 -17.45 2.62 -13.1 C2.72 -11.2 1.6 -7.3 0 -5.3Z" stroke-width="1.08"/>
+            <path d="M0 -7.4 Q-1.65 -11.4 0 -13.7 Q1.65 -11.4 0 -7.4Z" fill="var(--academic-link-color)" stroke="none"/>
+          </g>
+        </defs>
+        <g transform="translate(18 18)">
+          {% for petal in (0..11) %}
+          <use href="#rosette-petal" transform="rotate({{ petal | times: 30 }})"/>
+          {% endfor %}
+          <circle r="4" stroke-width="1.05"/>
+          <circle r="2.52" fill="var(--persian-orange-vivid)" stroke="none"/>
+        </g>
+      </svg>
+    </summary>
+    <div class="motif-tip">
+      <strong>Persepolis rosette</strong> <bdi lang="fa">گل دوازده‌پر</bdi>
+      <p>This twelve-petal flower echoes the rows of rosettes carved into the stone stairways of Persepolis.</p>
+    </div>
+  </details>
+
+  <details name="iranian-motif">
+    <summary aria-label="Simorgh">
+      <svg viewBox="0 0 64 36" aria-hidden="true" stroke-width="1.35">
+        <!-- Curved crest, hooked beak and long flight feathers. -->
+        <path d="M40 17 C44 16 45 9 51 9 Q55 8.5 57 12 Q61 12 62 15 Q57 13.5 54 15 C50 17 51 26 40 27 C33 28 31 24 24 25"/>
+        <path d="M50 9 C45 9 43 6 44 3 Q46 6 50 6.2 Q54 6.5 55 10" stroke="var(--persian-orange-vivid)"/>
+        <circle cx="53.4" cy="12" r="1" stroke="none" fill="currentColor"/>
+        <path d="M41 20 C36 4 25 6 10 1.5 C14 7 19 10 24 11 Q18 11 13 9 C15.8 13.8 20 16 26 16 Q21 17 17 16 C21 22 30 23 37 22"/>
+        <path stroke="var(--academic-link-color)" d="M21 7 Q32 9 37 17 M23.5 13.2 Q29 13 34 18 M26.5 19 Q29 18.5 31 19.5"/>
+        <path stroke="var(--persian-green)" d="M25 25 C17 23 10 32 2 25 C8 34 19 30 24 28 Q29 26 34 29"/>
+        <path d="M36 29 C29 26 24 37 14 33 C24 34 23 28 29 28" stroke="var(--persian-orange-vivid)" stroke-width="1.1"/>
+        <path d="M46 17 Q43.5 22 39 23.5" stroke="var(--persian-green)"/>
+      </svg>
+    </summary>
+    <div class="motif-tip">
+      <strong>Simorgh</strong> <bdi lang="fa">سیمرغ</bdi>
+      <p>In Ferdowsi’s <i>Shahnameh</i>, the Simorgh raises Zāl and gives him a feather to burn whenever he needs her help.</p>
+    </div>
+  </details>
+
+  <details name="iranian-motif">
+    <summary aria-label="Faravahar">
+      <svg viewBox="0 0 72 36" aria-hidden="true" stroke-width="1.25">
+        <defs>
+          <g id="faravahar-wing">
+            <path d="M30 14 C18 13.8 9 11.6 1.2 9.5 Q2.5 13.5 7 14.8 L5 14.6 Q7 18 12 19 L10 19 Q14.3 22.8 30.5 22"/>
+            <path d="M7 14.8 Q17 17.3 29.5 16.9 M12 19 Q18.5 20.3 29.7 19.6" stroke="var(--academic-link-color)" stroke-width="1.15"/>
+            <path d="M8 11.4 L11 15.6 M14.5 12.6 L17 16.3 M20.5 13.5 L22.4 16.8 M25.6 13.9 L26.9 16.9 M13.7 16 L16.3 19.5 M19.6 16.5 L21.5 19.8 M25.1 16.9 L26.3 19.8" stroke-width=".85"/>
+            <path d="M31.8 22.6 C27 25.3 26 30 20.6 29 C17.5 28 18 25.4 20.1 25.6 Q21.3 25.7 21.3 26.9"/>
+          </g>
+        </defs>
+        <use href="#faravahar-wing"/>
+        <use href="#faravahar-wing" transform="translate(72 0) scale(-1 1)"/>
+        <path d="M33 24 L28.3 32.6 Q36 36 43.7 32.6 L39 24 M34.9 25 L33.5 33.6 M37.1 25 L38.5 33.6"/>
+        <path d="M32.1 27.1 Q36 28.5 39.9 27.1 M30.3 30 Q36 32.3 41.7 30" stroke="var(--academic-link-color)" stroke-width="1"/>
+        <circle cx="36" cy="18.2" r="6.5" stroke-width="1.45"/>
+        <circle cx="36" cy="18.2" r="4.3" stroke="var(--persian-orange-vivid)" stroke-width="1.05"/>
+        <path d="M32.3 4.2 V1.9 Q35.2 .6 38 1.9 V4.2 Z M32.5 4.3 L31.1 6.5 L32.3 6.7 V9.1 L34.5 8.2 M37.1 7.9 Q39.3 9.5 39.9 12.6" stroke-width="1.1"/>
+        <path d="M35 4 H38 Q40 6 38.3 8.7 H35.9Z M32 7 L34.7 6.6 L33.5 10.1 H31.7Z" stroke="none" fill="currentColor"/>
+        <path d="M32.4 11.9 L28 9 L24.8 4.3 M25 4 L23.9 1.7 M25 4 L26 2.5 M37.2 9 L33.3 11 H27.3"/>
+        <circle cx="25.2" cy="11.1" r="1.95" stroke="var(--persian-orange-vivid)"/>
+      </svg>
+    </summary>
+    <div class="motif-tip">
+      <strong>Faravahar</strong> <bdi lang="fa">فروهر</bdi>
+      <p>In Zoroastrian tradition, the three rows of feathers can represent good thoughts, good words, and good deeds.</p>
+    </div>
+  </details>
+
+  <details name="iranian-motif">
+    <summary aria-label="Mount Damavand">
+      <svg viewBox="0 0 86 36" aria-hidden="true">
+        <circle cx="60.5" cy="10" r="4.7" fill="var(--persian-orange-vivid)" stroke="none"/>
+        <path d="M1.5 29.5 L10 27 L15 24.5 L20 23.6 L27.5 18.5 L30.6 17.4 L38 11 L43.9 5.3 L47.5 5.3 L52.5 10.1 L55 13.8 L60.4 18.2 L64 21.8 L68.3 23.3 L74 26.8 L85 29.8" stroke-width="1.55"/>
+        <path d="M29.5 20.7 L40.8 12.5 L38.2 17.4 L45.7 8.8 L44.6 14.8 L49.2 12.5 L57 21 M24 28 L29 26 L34 25 L41.5 20 L48.4 21.6 L53.6 24.2 L60.7 25.4 L65 27.1" stroke="var(--academic-link-color)" stroke-width="1.05"/>
+        <path d="M7.5 31 L21 28 L28 29 L37 27.5 L47 28.5 L53 30 L72.5 30.5" stroke="var(--persian-green)" stroke-width="1.05"/>
+        <path d="M15.2 16.8 H26.5 M20.5 13.9 H30.6 M67 18.5 H76.6" stroke-width=".8"/>
+      </svg>
+    </summary>
+    <div class="motif-tip">
+      <strong>Mount Damavand</strong> <bdi lang="fa">کوه دماوند</bdi>
+      <p>Iran’s highest peak is a volcano in the Alborz Mountains. Its snow-capped summit is a familiar symbol of home in Iranian stories.</p>
+    </div>
+  </details>
+
+  <details name="iranian-motif">
+    <summary aria-label="Boteh">
+      <svg viewBox="0 0 29 36" aria-hidden="true">
+        <path d="M26.9 7.6 C24.4 3.2 18.1 3.8 17.7 9.5 C17.5 14.8 25.2 17.6 24.3 25.3 C23.6 32.7 16 35.6 9.7 33.3 C2.35 30.6 .8 22.9 3.1 15.8 C6.7 4.7 19 -3.2 26.9 7.6Z" stroke-width="1.36"/>
+        <path d="M15.4 6.9 C9 10.2 6 16.9 6.6 22.7 C7.2 29.8 13.9 32.4 18 29.1 C23.1 25 19.8 19.8 15.5 17 C12.7 15.1 12.65 11.6 15.4 6.9Z" stroke="var(--persian-green)" stroke-width="1.02"/>
+        <g transform="translate(13.45 23.5)" stroke="none">
+          {% for petal in (0..5) %}
+          <path transform="rotate({{ petal | times: 60 }})" d="M0 -1.7 Q-2.26 -3.2 0 -5.05 Q2.26 -3.2 0 -1.7Z" fill="var(--academic-link-color)"/>
+          {% endfor %}
+          <circle r="1.35" fill="var(--persian-orange-vivid)"/>
+        </g>
+      </svg>
+    </summary>
+    <div class="motif-tip">
+      <strong>Boteh</strong> <bdi lang="fa">بته‌جقه</bdi>
+      <p>Look for this curled leaf in Persian carpets and shawls. Its distinctive outline is also known as paisley.</p>
+    </div>
+  </details>
+</div>
+<script defer src="{{ '/assets/js/iranian-motifs.js' | relative_url | bust_file_cache }}"></script>
