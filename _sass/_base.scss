@@ -39,7 +39,7 @@ table.table a {
   color: var(--global-theme-color);
 
   &:hover {
-    color: var(--global-theme-color);
+    color: var(--global-hover-color);
     text-decoration: underline;
   }
 
@@ -479,7 +479,7 @@ footer.sticky-bottom {
     }
 
     &.active .page-link {
-      color: $white-color;
+      color: var(--global-hover-text-color);
       background-color: var(--global-theme-color);
 
       &:hover {
@@ -601,7 +601,7 @@ footer.sticky-bottom {
           padding-right: 1rem;
 
           a {
-            color: white;
+            color: var(--global-hover-text-color);
 
             &:hover {
               text-decoration: none;

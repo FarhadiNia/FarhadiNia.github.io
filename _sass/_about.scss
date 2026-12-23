@@ -12,17 +12,16 @@
 
 :root {
   --reading-font: "Caslon Local", "Adobe Caslon Pro", "Libre Caslon Text", Baskerville, Georgia, serif;
-  --muted-ink: #585858;
-  --optics-ink: #275b88;
-  --quantum-ink: #984416;
-  --systems-ink: #795b00;
+  --muted-ink: var(--global-text-color-light);
+  --optics-ink: var(--persian-blue);
+  --quantum-ink: var(--persian-plum);
+  --systems-ink: var(--persian-teal);
 }
 
 html[data-theme="dark"] {
-  --muted-ink: #c3c3c3;
-  --optics-ink: #91bce4;
-  --quantum-ink: #f3a978;
-  --systems-ink: #f5ca58;
+  --optics-ink: var(--persian-blue-light);
+  --quantum-ink: var(--persian-pink-vivid);
+  --systems-ink: var(--persian-green);
 }
 
 .about {
@@ -39,7 +38,7 @@ html[data-theme="dark"] {
       display: block;
       height: 5px;
       margin-top: 1.45rem;
-      background: linear-gradient(90deg, #ed7d31 0 9.7%, #5b9bd5 9.7% 80.4%, #ffc000 80.4% 90.3%, #a5a5a5 90.3%);
+      background: var(--persian-divider);
     }
   }
 
@@ -71,7 +70,7 @@ html[data-theme="dark"] {
     .address {
       margin-top: .8rem;
       padding-left: .75rem;
-      border-left: 2px solid var(--global-divider-color);
+      border-left: 2px solid var(--persian-orange-vivid);
 
       p {
         display: block;
@@ -137,10 +136,10 @@ html[data-theme="dark"] {
 }
 
 .harmonic-motif, .spiral-motif {
-  --motif-blue: #326998;
-  --motif-red: #ac4569;
-  --motif-structure: #778498;
-  --motif-glass: #faf6f0;
+  --motif-blue: var(--persian-blue);
+  --motif-red: var(--persian-rose-vivid);
+  --motif-structure: var(--persian-blue-pale);
+  --motif-glass: #f7f5f1;
   align-self: center;
   width: 100%;
   padding: 0;
@@ -167,10 +166,10 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="dark"] .harmonic-motif, html[data-theme="dark"] .spiral-motif {
-  --motif-blue: #8db9e4;
-  --motif-red: #e48eae;
-  --motif-structure: #9aa8bb;
-  --motif-glass: #2a252c;
+  --motif-blue: var(--persian-blue-light);
+  --motif-red: var(--persian-rose-light);
+  --motif-structure: var(--persian-blue-pale);
+  --motif-glass: var(--global-card-bg-color);
 }
 
 .spiral-motif {
@@ -213,7 +212,9 @@ html[data-theme="dark"] .harmonic-motif, html[data-theme="dark"] .spiral-motif {
     div.abstract.hidden p { font: 400 1.0625rem/1.7 var(--reading-font); }
 
     .links a.btn {
-      border: 1px solid var(--global-divider-color);
+      color: var(--warm-emphasis);
+      background-color: var(--warm-surface);
+      border: 1px solid var(--warm-border);
       text-transform: none;
       font-size: .82rem;
       padding: .31rem .68rem;
@@ -223,6 +224,7 @@ html[data-theme="dark"] .harmonic-motif, html[data-theme="dark"] .spiral-motif {
 }
 
 footer.sticky-bottom {
+  background-color: var(--global-footer-bg-color);
   padding-block: 1.5rem;
   font-weight: 400;
 
@@ -295,7 +297,7 @@ footer.sticky-bottom {
 
   .project-category {
     font: 400 .86rem/1.5 var(--reading-font);
-    color: var(--optics-ink);
+    color: var(--systems-ink);
     margin-bottom: .45rem;
   }
 
@@ -328,7 +330,7 @@ footer.sticky-bottom {
       display: block;
       height: 5px;
       margin-top: 1.45rem;
-      background: linear-gradient(90deg, #ed7d31 0 9.7%, #5b9bd5 9.7% 80.4%, #ffc000 80.4% 90.3%, #a5a5a5 90.3%);
+      background: var(--persian-divider);
     }
   }
 
@@ -431,9 +433,9 @@ footer.sticky-bottom {
   .badge-toc {
     display: inline-block;
     font: 400 .9rem/1.4 var(--reading-font);
-    color: var(--global-theme-color);
-    background: transparent;
-    border: 1px solid var(--global-divider-color);
+    color: var(--warm-emphasis);
+    background: var(--warm-surface);
+    border: 1px solid var(--warm-border);
     border-radius: 3px;
     padding: .35rem .65rem;
   }
@@ -490,4 +492,89 @@ footer.sticky-bottom, footer.fixed-bottom {
 
 code, pre, kbd, samp {
   font-family: Consolas, "Liberation Mono", monospace;
+}
+
+/* Persian palette accents in shared page chrome and content. */
+.post-header .post-title,
+.post-header .post-title > span,
+#navbar .navbar-brand,
+#navbar .navbar-brand > span {
+  color: var(--page-heading);
+}
+
+.post article h2,
+.post article h3,
+.research-projects .research-project h2,
+.teaching-courses .teaching-grade h2,
+.cv .card-title,
+footer .profiles h2 {
+  color: var(--section-heading);
+}
+
+.about .post-header .desc,
+.post-header .post-description {
+  color: var(--subtitle-ink);
+}
+
+footer .profiles h2 {
+  color: var(--warm-emphasis);
+}
+
+.teaching-courses .teaching-grade {
+  border-top-color: var(--persian-pink-dark);
+}
+
+#navbar .navbar-nav .nav-item.active > .nav-link {
+  text-decoration: underline;
+  text-decoration-color: var(--persian-orange-reddish);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .36em;
+}
+
+.biography p a,
+.post article > p a,
+.publications ol.bibliography .author a,
+.research-projects .research-project h2 a,
+.research-projects .project-actions a {
+  color: var(--academic-link-color);
+}
+
+.biography p a,
+.post article > p a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .14em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.biography p a:hover,
+.post article > p a:hover,
+.publications ol.bibliography .author a:hover,
+.research-projects .research-project h2 a:hover,
+.research-projects .project-actions a:hover {
+  color: var(--global-hover-color);
+  text-decoration-color: currentColor;
+}
+
+:not(pre) > code {
+  color: var(--inline-code-ink);
+}
+
+footer .footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  color: var(--global-footer-text-color);
+}
+
+footer .footer-meta > div {
+  color: inherit;
+}
+
+footer .footer-meta .palette-credit {
+  margin-left: auto;
+  color: var(--global-footer-link-color);
+  white-space: nowrap;
 }

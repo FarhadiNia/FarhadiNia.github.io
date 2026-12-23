@@ -2,20 +2,50 @@
  * Themes
  ******************************************************************************/
 
+// Selected hues from https://github.com/alijsh/persian-colors.
 :root {
-  --global-bg-color: #{$white-color};
-  --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$purple-color};
-  --global-hover-color: #{$purple-color};
-  --global-hover-text-color: #{$white-color};
-  --global-footer-bg-color: #{$grey-color-dark};
-  --global-footer-text-color: #{$grey-color-light};
-  --global-footer-link-color: #{$white-color};
-  --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(0,0,0,.1);
-  --global-card-bg-color: #{$white-color};
+  --persian-orange: #D99058;
+  --persian-orange-reddish: #E25822;
+  --persian-orange-vivid: #F38400;
+  --persian-blue: #0067A5;
+  --persian-green: #00A693;
+  --persian-blue-pale: #91A3B0;
+  --persian-blue-light: #BCD4E6;
+  --persian-teal: #317873;
+  // Purple sampled from the jacket in the homepage portrait.
+  --portrait-purple: #504060;
+  --portrait-purple-light: #D1BCE0;
+  --persian-plum: #870074;
+  --persian-rose: #B3446C;
+  --persian-rose-vivid: #CE4676;
+  --persian-rose-muted: #A8516E;
+  --persian-rose-light: #D597AE;
+  --persian-pink-dark: #C17E91;
+  --persian-pink-vivid: #F77FBE;
+  --divider-purple: var(--portrait-purple);
+  --persian-divider: linear-gradient(90deg, var(--persian-orange) 0 10%, var(--divider-purple) 10% 55%, var(--persian-blue) 55% 78%, var(--persian-green) 78% 86%, var(--persian-rose) 86% 93%, var(--persian-blue-pale) 93%);
+
+  --global-bg-color: #fdfbf9;
+  --global-code-bg-color: #faf2f5;
+  --global-text-color: #302b34;
+  --global-text-color-light: #615865;
+  --global-theme-color: var(--portrait-purple);
+  --academic-link-color: var(--persian-blue);
+  --global-hover-color: var(--persian-plum);
+  --global-hover-text-color: #ffffff;
+  --global-footer-bg-color: #f7f1f5;
+  --global-footer-text-color: var(--portrait-purple);
+  --global-footer-link-color: var(--persian-blue);
+  --global-distill-app-color: #615865;
+  --global-divider-color: #e6dce5;
+  --global-card-bg-color: #fffdfb;
+  --page-heading: var(--portrait-purple);
+  --section-heading: var(--portrait-purple);
+  --subtitle-ink: var(--persian-rose-muted);
+  --warm-emphasis: var(--portrait-purple);
+  --warm-border: var(--persian-rose-light);
+  --warm-surface: #f7eef5;
+  --inline-code-ink: var(--persian-rose);
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
@@ -48,19 +78,28 @@
 }
 
 html[data-theme='dark'] {
-  --global-bg-color: #{$grey-color-dark};
-  --global-code-bg-color: #{$code-bg-color-dark};
-  --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color-light};
-  --global-theme-color: #{$cyan-color};
-  --global-hover-color: #{$cyan-color};
-  --global-hover-text-color: #{$white-color};
-  --global-footer-bg-color: #{$grey-color-light};
-  --global-footer-text-color: #{$grey-color-dark};
-  --global-footer-link-color: #{$black-color};
-  --global-distill-app-color: #{$grey-color-light};
-  --global-divider-color: #424246;
-  --global-card-bg-color: #{$grey-900};
+  --divider-purple: #927CA3;
+  --global-bg-color: #26212d;
+  --global-code-bg-color: #3b2e3b;
+  --global-text-color: #eee8f0;
+  --global-text-color-light: #c8bdce;
+  --global-theme-color: var(--portrait-purple-light);
+  --academic-link-color: var(--persian-blue-light);
+  --global-hover-color: var(--persian-rose-light);
+  --global-hover-text-color: #26212d;
+  --global-footer-bg-color: #322936;
+  --global-footer-text-color: var(--portrait-purple-light);
+  --global-footer-link-color: var(--persian-blue-light);
+  --global-distill-app-color: #c8bdce;
+  --global-divider-color: #504357;
+  --global-card-bg-color: #302836;
+  --page-heading: var(--portrait-purple-light);
+  --section-heading: var(--portrait-purple-light);
+  --subtitle-ink: var(--persian-rose-light);
+  --warm-emphasis: var(--portrait-purple-light);
+  --warm-border: var(--persian-rose-muted);
+  --warm-surface: #392d3e;
+  --inline-code-ink: var(--persian-rose-light);
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
