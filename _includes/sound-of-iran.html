@@ -1,0 +1,33 @@
+{% assign excerpt = site.static_files | where: 'path', '/assets/audio/ney-nava.mp3' | first %}
+<section class="iran-song" aria-labelledby="iran-song-title">
+  <h2 id="iran-song-title">A Sound of Iran <span lang="fa" dir="rtl">نوایی از ایران</span></h2>
+  <div class="iran-track">
+    {% if excerpt %}
+    <audio preload="none" src="{{ excerpt.path | relative_url }}"></audio>
+    <button type="button" aria-label="Play Ney Nava" class="iran-play" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
+    </button>
+    {% endif %}
+    <div class="iran-info">
+      <strong>Ney Nava <span lang="fa" dir="rtl">نینوا</span></strong>
+      Hossein Alizadeh
+    </div>
+    <div class="iran-wave">
+      <svg viewBox="0 0 320 48" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <path id="ney-wave" d="M0 24H30 Q36 24 40 20 T50 24 T60 24 Q65 14 70 24 T80 24 Q85 0 90 24 T100 24 Q105 -14 110 24 T120 24 Q125 -5 130 24 T140 24 Q145 9 150 24 T160 24 Q165 18 170 24 T180 24 Q185 14 190 24 T200 24 Q205 2 210 24 T220 24 Q225 -5 230 24 T240 24 Q245 5 250 24 T260 24 Q265 15 270 24 T280 24 Q285 20 290 24H320"/>
+          <linearGradient id="ney-color">
+            <stop stop-color="var(--persian-orange-vivid)"/><stop offset=".35" stop-color="var(--persian-rose)"/>
+            <stop offset=".62" stop-color="var(--page-heading)"/><stop offset="1" stop-color="var(--persian-green)"/>
+          </linearGradient>
+        </defs>
+        <use href="#ney-wave" stroke="url(#ney-color)"/>
+        <use class="iran-progress" href="#ney-wave" stroke="var(--persian-orange-vivid)"/>
+      </svg>
+      {% if excerpt %}<input type="range" min="0" max="59" step="0.1" value="0" aria-label="Seek in seconds" hidden>{% endif %}
+    </div>
+    {% if excerpt %}<span class="iran-time" hidden>0:00 / 0:59</span>{% endif %}
+    <a href="https://navaak.com/album/hossein-alizadeh-ney-navaa">Navaak ↗</a>
+  </div>
+</section>
+{% if excerpt %}<script defer src="{{ '/assets/js/iran-song.js' | relative_url | bust_file_cache }}"></script>{% endif %}
