@@ -32,10 +32,8 @@
         {%- endif %}</div>
         <a class="palette-credit" href="https://github.com/alijsh/persian-colors" title="Persian Colors palette">Persian Colors</a>
       </div>
-      {% if page.social %}
-        <nav class="profile-links" aria-label="Contact and profiles">
-          {% include social.html %}
-        </nav>
+      {% if page.social and page.layout != 'about' %}
+        {% include profile-links.html %}
       {% endif %}
     </footer>
     {%- endif %}

@@ -1,16 +1,16 @@
-{% assign excerpt = site.static_files | where: 'path', '/assets/audio/ney-nava.mp3' | first %}
+{% assign recording = site.static_files | where: 'path', '/assets/audio/formoolyek-opening-credits.mp3' | first %}
 <section class="iran-song" aria-labelledby="iran-song-title">
   <h2 id="iran-song-title">A Sound of Iran <span lang="fa" dir="rtl">نوایی از ایران</span></h2>
-  <div class="iran-track">
-    {% if excerpt %}
-    <audio preload="none" src="{{ excerpt.path | relative_url }}"></audio>
-    <button type="button" aria-label="Play Ney Nava" class="iran-play" hidden>
+  <div class="iran-track" data-title="Formoolyek Opening Credits">
+    {% if recording %}
+    <audio preload="metadata" src="{{ recording.path | relative_url }}"></audio>
+    <button type="button" aria-label="Play Formoolyek Opening Credits" class="iran-play" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/><path d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg>
     </button>
     {% endif %}
     <div class="iran-info">
-      <strong>Ney Nava <span lang="fa" dir="rtl">نینوا</span></strong>
-      Hossein Alizadeh
+      <strong>Formoolyek Opening Credits</strong>
+      Mim Rasouli <span lang="fa" dir="rtl">میم رسولی</span>
     </div>
     <div class="iran-wave">
       <svg viewBox="0 0 320 48" preserveAspectRatio="none" aria-hidden="true">
@@ -24,10 +24,10 @@
         <use href="#ney-wave" stroke="url(#ney-color)"/>
         <use class="iran-progress" href="#ney-wave" stroke="var(--persian-orange-vivid)"/>
       </svg>
-      {% if excerpt %}<input type="range" min="0" max="59" step="0.1" value="0" aria-label="Seek in seconds" hidden>{% endif %}
+      {% if recording %}<input type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek in seconds" hidden>{% endif %}
     </div>
-    {% if excerpt %}<span class="iran-time" hidden>0:00 / 0:59</span>{% endif %}
-    <a href="https://navaak.com/album/hossein-alizadeh-ney-navaa">Navaak ↗</a>
+    {% if recording %}<span class="iran-time" hidden>0:00</span>{% endif %}
+    <a href="https://www.youtube.com/watch?v=zDD02voaeM4">YouTube ↗</a>
   </div>
 </section>
-{% if excerpt %}<script defer src="{{ '/assets/js/iran-song.js' | relative_url | bust_file_cache }}"></script>{% endif %}
+{% if recording %}<script defer src="{{ '/assets/js/iran-song.js' | relative_url | bust_file_cache }}"></script>{% endif %}
