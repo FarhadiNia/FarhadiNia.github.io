@@ -12,9 +12,7 @@
   let audioContext;
   let analyser;
   let samples;
-  let frequencyBins;
-  let amplitude = 0;
-  let cycles = 10;
+  let filteredSamples;
   let frame = 0;
   let lastDraw = 0;
   let visible = true;
@@ -28,10 +26,9 @@
       try {
         audioContext = new AudioContext();
         analyser = audioContext.createAnalyser();
-        analyser.fftSize = 1024;
-        analyser.smoothingTimeConstant = 0.8;
+        analyser.fftSize = 2048;
         samples = new Float32Array(analyser.fftSize);
-        frequencyBins = new Uint8Array(analyser.frequencyBinCount);
+        filteredSamples = new Float32Array(analyser.fftSize);
         const source = audioContext.createMediaElementSource(audio);
         source.connect(analyser);
         analyser.connect(audioContext.destination);
@@ -48,33 +45,41 @@
     if (audio.paused || !visible || reducedMotion.matches || !analyser) return;
     if (timestamp - lastDraw >= 40) {
       analyser.getFloatTimeDomainData(samples);
-      analyser.getByteFrequencyData(frequencyBins);
-      let sumSquares = 0;
-      for (const sample of samples) sumSquares += sample * sample;
-      const rms = Math.sqrt(sumSquares / samples.length);
-      amplitude += (Math.tanh(rms * 12) * 21 - amplitude) * 0.35;
-
-      let energy = 0;
-      let weighted = 0;
-      for (let i = 1; i < frequencyBins.length; i++) {
-        const power = frequencyBins[i] ** 2;
-        energy += power;
-        weighted += i * power;
+      // Smooth the displayed signal only, leaving the playback signal intact.
+      const sampleRate = audioContext.sampleRate;
+      const filterCoefficient = 1 - Math.exp(-2 * Math.PI * 750 / sampleRate);
+      let firstPole = samples[0];
+      let secondPole = firstPole;
+      for (let i = 0; i < samples.length; i++) {
+        firstPole += filterCoefficient * (samples[i] - firstPole);
+        secondPole += filterCoefficient * (firstPole - secondPole);
+        filteredSamples[i] = secondPole;
       }
-      const centroid = energy ? weighted / energy * audioContext.sampleRate / analyser.fftSize : 0;
-      const targetCycles = 7 + Math.min(7, centroid / 350);
-      cycles += (targetCycles - cycles) * 0.18;
 
-      // A smooth, audio-reactive illustration of the music's intensity and spectrum.
+      // Align a short oscilloscope-style window on an upward zero crossing.
+      // The crossings and amplitude come directly from the recording.
+      const windowSize = Math.min(Math.round(sampleRate * 0.032), samples.length - 2);
+      const maxStart = samples.length - windowSize - 1;
+      let start = 0;
+      for (let i = 1; i <= maxStart; i++) {
+        if (filteredSamples[i - 1] <= 0 && filteredSamples[i] > 0) {
+          start = i;
+          break;
+        }
+      }
+
       const points = 120;
       const step = 320 / points;
       let path = 'M0 24';
       let previousY = 24;
       for (let i = 1; i < points; i++) {
         const x = i / points;
-        const envelope = Math.sin(Math.PI * x) ** 1.7
-          * (0.65 + 0.35 * Math.cos(4 * Math.PI * (x - 0.32)));
-        const y = 24 - amplitude * envelope * Math.sin(2 * Math.PI * cycles * x);
+        const position = start + x * windowSize;
+        const index = Math.floor(position);
+        const sample = filteredSamples[index]
+          + (filteredSamples[index + 1] - filteredSamples[index]) * (position - index);
+        const taper = Math.sin(Math.PI * x) ** 0.65;
+        const y = 24 - Math.tanh(sample * 3.8) * 21 * taper;
         const midpointY = (previousY + y) / 2;
         path += ' Q' + ((i - 1) * step) + ' ' + previousY.toFixed(2)
           + ' ' + ((i - 0.5) * step) + ' ' + midpointY.toFixed(2);

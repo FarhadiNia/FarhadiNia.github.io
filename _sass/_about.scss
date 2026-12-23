@@ -380,7 +380,7 @@ footer.sticky-bottom {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.iran-song + .profile-links {
+.iran-song ~ .profile-links {
   width: min(25.5rem, 100%);
 }
 
