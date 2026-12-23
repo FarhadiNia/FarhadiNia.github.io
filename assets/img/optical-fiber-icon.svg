@@ -3,13 +3,13 @@
   <defs>
     <path id="fiber" d="M4 75 H11 C26 75 33 55 33 40 C33 15 17 15 17 40 C17 55 24 75 32 75 C47 75 54 55 54 40 C54 15 38 15 38 40 C38 55 45 75 53 75 C68 75 75 55 75 40 C75 15 59 15 59 40 C59 55 66 75 74 75 H92"/>
     <style>
-      .cladding { stroke: #397fa3; }
+      .cladding { stroke: #0067A5; }
       .glass { stroke: #fff; }
-      .core { stroke: #d34b60; }
+      .core { stroke: #B3446C; }
       @media (prefers-color-scheme: dark) {
-        .cladding { stroke: #80c4e5; }
+        .cladding { stroke: #BCD4E6; }
         .glass { stroke: #263545; }
-        .core { stroke: #ff8291; }
+        .core { stroke: #D597AE; }
       }
     </style>
   </defs>
