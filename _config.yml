@@ -7,8 +7,9 @@ first_name: Mohammad Reza
 middle_name: 
 last_name: Farhadinia
 email: farhadinia0@gmail.com
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+description: >-
+  Electrical engineer, technical teacher, and optics and photonics researcher.
+  Explore my work in nonlinear optics, integrated photonics, and optical simulation.
 footer_text: >
   <br>
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
@@ -62,7 +63,7 @@ max_width: 1084px
 # Open Graph & Schema.org
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
 og_image: # The site-wide (default for all links) Open Graph preview image
 
